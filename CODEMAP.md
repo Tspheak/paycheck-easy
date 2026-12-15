@@ -22,7 +22,9 @@ GitHub Pages at paycheckpocket.com. The calculator at `/app/` is a rebuilt Flutt
 - After changing `assets/apple.css`, `assets/nav.js`, `assets/pricing-region.js`, or replacing `app/main.dart.js`, run `python3 scripts/bust-cache.py` from the repo root, then commit the stamped HTML. The script is idempotent.
 
 ## Tax
-- `tax/tax-us.json`, `tax/tax-au.json` — republish only if the app export changed.
+- `tax/tax-us.json`, `tax/tax-au.json` — republish only if the app export changed. A file holds one tax year only.
+- `tax/tax-us.json` is the 2027 file: `taxYear` 2027, `effectiveFrom` `2027-01-01T00:00:00Z`. The app and /app/ ignore it and keep their built-in 2026 tables until the phone's local date is Jan 1, 2027 (cached copy is re-read at every launch). Keep `effectiveFrom` as a full UTC time: a plain date applies a day early east of UTC. The 2026 file is in git history (commit 8e5a3fe). Generated from the app's 2027 tables (Tspheak/paycheck_easy PR #94) with a scratch exporter; notes in /workspace/paycheck-pocket/tax-2027 on the box.
+- `contact/index.html` names the tax year in the FAQ; a small inline script switches the wording on Jan 1, 2027.
 
 ## Leftover
 - `assets/style.css`, `scripts/au-calc.js`, `scripts/au-tax.js` — unused by current pages.
