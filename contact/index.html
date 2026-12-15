@@ -67,7 +67,7 @@
       </details>
       <details>
         <summary>My tax result looks wrong</summary>
-        <p>Results are estimates based on 2026 IRS and state rules. Email us your inputs and the numbers from your pay stub (with personal info removed) and we'll take a look.</p>
+        <p>Results are estimates based on <span id="tax-rules">2026 IRS and state rules</span>. Email us your inputs and the numbers from your pay stub (with personal info removed) and we'll take a look.</p>
       </details>
     </section>
 
@@ -85,6 +85,13 @@
       </div>
     </div>
   </footer>
+<script>
+  // From Jan 1, 2027 the 2027 federal rules apply. States not yet published stay at 2026.
+  (function () {
+    var el = document.getElementById("tax-rules");
+    if (el && new Date() >= new Date(2027, 0, 1)) el.textContent = "2027 IRS rules and the latest published state rules";
+  })();
+</script>
 <script src="../assets/nav.js?v=da9e133fc2" defer></script>
 </body>
 </html>
